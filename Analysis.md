@@ -42,7 +42,7 @@ best accustomed with: GNU Make.
 
 However using GNU Make for Java projects is not straightforward.
 In the rest of this page we'll see why, whereas in [the next
-page](design.md) we'll see how the problem was solved.
+page](Design) we'll see how the problem was solved.
 
 The Java Compiler
 -----------------
