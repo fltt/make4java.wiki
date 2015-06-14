@@ -11,8 +11,8 @@ conclusion that for Java and GNU Make to work together nicely we need:
 > to [the problem](Analysis) of building Java projects with GNU Make:
 > the best I could find.
 
-Dependencies extractions
-------------------------
+Dependencies extraction
+-----------------------
 When a C/C++ source file is compiled, no other file is parsed nor
 compiled, except those explicitly included in the source file by means
 of the `#include` directive.
