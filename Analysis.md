@@ -143,7 +143,7 @@ What is important to note about `make`, is that every target is treated
 individually, even when a single "wildcard" rule is used to build
 multiple targets.
 This fact is the key to incremental compilation: a target (and that
-target only) is rebuilt if and only the files it depends on change.
+target only) is rebuilt if and only if the files it depends on change.
 
 The `make`-`javac` clash
 ------------------------
