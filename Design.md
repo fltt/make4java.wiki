@@ -1,6 +1,6 @@
 The solution
 ============
-From the analysis of [the problem](analysis.md) we came to the
+From the analysis of [the problem](Analysis) we came to the
 conclusion that for Java and GNU Make to work together nicely we need:
 
 * a tool to extract inter-classes dependencies
@@ -8,7 +8,7 @@ conclusion that for Java and GNU Make to work together nicely we need:
   invocation of `javac`
 
 > **NOTE**: What follows is the description of *one possible* solution
-> to [the problem](analysis.md) of building Java projects with GNU Make:
+> to [the problem](Analysis) of building Java projects with GNU Make:
 > the best I could find.
 
 Dependencies extractions
@@ -143,7 +143,7 @@ The last rule will build a JAR archive with the classes specified as
 prerequisites.
 
 Now, why do we need the "xclasses" symbolic link?
-If you remember from [the problem analysis](analysis.md), `make` will
+If you remember from [the problem analysis](Analysis), `make` will
 process each rule only once.
 So we cannot process:
 
