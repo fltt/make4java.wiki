@@ -180,7 +180,7 @@ This may seem a better solution, but there are several drawbacks:
 3. even if we fix the previous issue -- e.g., making "run-javac" an
    actual file and updating it every time `javac` is run -- in a big
    Java project with several JAR archives, every time a single Java
-   source file is compiled all the JAR archives will be rebuild, even if
+   source file is compiled all the JAR archives will be rebuilt, even if
    they don't depend on the compiled class file
 
 Giving two names to each class file -- one under the "xclasses"
