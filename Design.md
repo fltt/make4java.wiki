@@ -17,9 +17,9 @@ When a C/C++ source file is compiled, no other file is parsed nor
 compiled, except those explicitly included in the source file by means
 of the `#include` directive.
 
-In this case the prerequisites of the object files are the source file
+In this case the prerequisites of the object file are the source file
 and all the files (recursively) included.
-Whenever one of those files changes, the object file must be rebuilt.
+Whenever one of those files change, the object file must be rebuilt.
 
 The simplest way to collect the prerequisites is to run the C/C++
 compiler or preprocessor with special options specifically designed
@@ -42,7 +42,7 @@ I've tried other tools (I can't remember which), but I've dropped them,
 because:
 
 * most of them were meant to interact with human beings, so they only
-  had a GUI where the result of their analysis were printed
+  had a GUI where the result of their analysis were printed, or
 * in the rare cases of tools writing their analysis into standard
   output, such output was too difficult to parse -- it still was
   intended to be read by human beings
@@ -119,12 +119,11 @@ run-javac:
 run-javac: xclasses/dummy/A.class
 ```
 
-Where the last rule is repeated for each Java source file to compile.
+Where the last rule is repeated for each Java source file to be compiled.
 `run-javac`'s recipe will compile the files listed in "java_list" and
 put the resulting classes into the "classes" directory.
 Note that `run-javac` is a "phony" target, i.e., it won't build any file
 named "run-javac".
-Its only purpose is to run its recipe.
 
 At last, the third step:
 
@@ -154,7 +153,7 @@ classes/dummy/A.class: dummy/A.java dummy/Dep.java
 and:
 
 ```
-classes/dummy/A.class: run-javac
+classes/dummy/A.class: run-javac;
 ```
 
 in the same `make` run.
@@ -175,8 +174,8 @@ This may seem a better solution, but there are several drawbacks:
 1. the automatic variables for prerequisites -- i.e., `$^`, `$?`,
    etc. -- would became useless, forcing us to resort to some nasty
    trick
-2. being a phony target, it would force unconditional execution of
-   `some.jar`'s recipe
+2. being `run-javac` a phony target, it would force unconditional
+   execution of `some.jar`'s recipe
 3. even if we fix the previous issue -- e.g., making "run-javac" an
    actual file and updating it every time `javac` is run -- in a big
    Java project with several JAR archives, every time a single Java
