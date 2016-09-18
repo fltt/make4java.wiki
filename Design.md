@@ -42,7 +42,7 @@ I've tried other tools (I can't remember which), but I've dropped them,
 because:
 
 * most of them were meant to interact with human beings, so they only
-  had a GUI where the result of their analysis were printed, or
+  had a GUI where the result of their analysis was printed, or
 * in the rare cases of tools writing their analysis into standard
   output, such output was too difficult to parse -- it still was
   intended to be read by human beings
